@@ -51,9 +51,12 @@ export default function RolesPage() {
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Roles</h1>
+    <div>
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-700">Roles</h1>
+          <p className="text-gray-500 mt-1">Manage role definitions and assignments</p>
+        </div>
         <Button onClick={() => setIsCreateOpen(true)}>
           <PlusIcon className="w-5 h-5 mr-2" />
           Create Role
@@ -68,19 +71,20 @@ export default function RolesPage() {
         />
       </div>
 
-      <div className="bg-white rounded-lg shadow">
-        {isLoading ? (
-          <div className="p-8 text-center text-gray-500">Loading...</div>
-        ) : (
-          <Table
-            columns={columns}
-            data={roles}
-            keyField="id"
-            onRowClick={(role) => navigate(`/roles/${role.id}`)}
-            emptyMessage="No roles found"
-          />
-        )}
-      </div>
+      {isLoading ? (
+        <div className="rounded-neu-sm bg-neu-bg shadow-neu-flat p-12 text-center">
+          <div className="inline-block w-12 h-12 rounded-full bg-neu-bg shadow-neu-pressed animate-pulse" />
+          <p className="text-gray-500 mt-4">Loading roles...</p>
+        </div>
+      ) : (
+        <Table
+          columns={columns}
+          data={roles}
+          keyField="id"
+          onRowClick={(role) => navigate(`/roles/${role.id}`)}
+          emptyMessage="No roles found"
+        />
+      )}
 
       <Modal
         isOpen={isCreateOpen}
@@ -106,7 +110,7 @@ export default function RolesPage() {
             onChange={(e) => setNewRole({ ...newRole, description: e.target.value })}
             placeholder="Optional description"
           />
-          {createError && <p className="text-sm text-red-600">{createError}</p>}
+          {createError && <p className="text-sm text-red-500">{createError}</p>}
           <div className="flex justify-end gap-3 mt-6">
             <Button variant="secondary" onClick={() => setIsCreateOpen(false)}>
               Cancel

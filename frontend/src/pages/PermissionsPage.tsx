@@ -118,7 +118,7 @@ export default function PermissionsPage() {
               e.stopPropagation();
               openEdit(p);
             }}
-            className="text-gray-400 hover:text-blue-600"
+            className="w-8 h-8 rounded-full bg-neu-bg shadow-neu-sm hover:shadow-neu-flat active:shadow-neu-sm-pressed flex items-center justify-center text-gray-500 hover:text-indigo-500 transition-all"
           >
             <PencilIcon className="w-4 h-4" />
           </button>
@@ -127,7 +127,7 @@ export default function PermissionsPage() {
               e.stopPropagation();
               handleDelete(p.id);
             }}
-            className="text-gray-400 hover:text-red-600"
+            className="w-8 h-8 rounded-full bg-neu-bg shadow-neu-sm hover:shadow-neu-flat active:shadow-neu-sm-pressed flex items-center justify-center text-gray-500 hover:text-red-500 transition-all"
           >
             <TrashIcon className="w-4 h-4" />
           </button>
@@ -162,16 +162,16 @@ export default function PermissionsPage() {
         onChange={(e) => setFormData({ ...formData, description: e.target.value })}
         placeholder="Optional description"
       />
-      <label className="flex items-center gap-2">
+      <label className="flex items-center gap-3 p-3 rounded-neu-sm bg-neu-bg shadow-neu-pressed cursor-pointer">
         <input
           type="checkbox"
           checked={formData.is_location_aware}
           onChange={(e) => setFormData({ ...formData, is_location_aware: e.target.checked })}
-          className="rounded border-gray-300"
+          className="w-5 h-5 rounded-md border-none bg-neu-bg shadow-neu-sm-pressed accent-indigo-500"
         />
-        <span className="text-sm">Location-aware permission</span>
+        <span className="text-sm text-gray-700">Location-aware permission</span>
       </label>
-      {formError && <p className="text-sm text-red-600">{formError}</p>}
+      {formError && <p className="text-sm text-red-500">{formError}</p>}
       <div className="flex justify-end gap-3 mt-6">
         <Button
           variant="secondary"
@@ -189,9 +189,12 @@ export default function PermissionsPage() {
   );
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Permissions</h1>
+    <div>
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-700">Permissions</h1>
+          <p className="text-gray-500 mt-1">Manage permission definitions</p>
+        </div>
         <Button onClick={() => setIsCreateOpen(true)}>
           <PlusIcon className="w-5 h-5 mr-2" />
           Create Permission
@@ -203,7 +206,12 @@ export default function PermissionsPage() {
           <SearchInput placeholder="Search permissions..." value={search} onSearch={setSearch} />
         </div>
         <select
-          className="px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+          className="
+            px-4 py-3 rounded-neu-sm bg-neu-bg text-gray-700
+            shadow-neu-pressed border-none outline-none
+            focus:shadow-[inset_4px_4px_8px_#b8bec7,inset_-4px_-4px_8px_#ffffff,0_0_0_3px_rgba(99,102,241,0.2)]
+            transition-shadow duration-200
+          "
           value={selectedCategory}
           onChange={(e) => setSelectedCategory(e.target.value)}
         >
@@ -216,18 +224,19 @@ export default function PermissionsPage() {
         </select>
       </div>
 
-      <div className="bg-white rounded-lg shadow">
-        {isLoading ? (
-          <div className="p-8 text-center text-gray-500">Loading...</div>
-        ) : (
-          <Table
-            columns={columns}
-            data={permissions}
-            keyField="id"
-            emptyMessage="No permissions found"
-          />
-        )}
-      </div>
+      {isLoading ? (
+        <div className="rounded-neu-sm bg-neu-bg shadow-neu-flat p-12 text-center">
+          <div className="inline-block w-12 h-12 rounded-full bg-neu-bg shadow-neu-pressed animate-pulse" />
+          <p className="text-gray-500 mt-4">Loading permissions...</p>
+        </div>
+      ) : (
+        <Table
+          columns={columns}
+          data={permissions}
+          keyField="id"
+          emptyMessage="No permissions found"
+        />
+      )}
 
       <Modal
         isOpen={isCreateOpen}

@@ -101,7 +101,7 @@ export default function UsersPage() {
       render: (user: User) => (
         <div className="flex flex-wrap gap-1">
           {user.roles.length === 0 ? (
-            <span className="text-gray-400">No roles</span>
+            <span className="text-gray-500">No roles</span>
           ) : (
             user.roles.map((ur) => (
               <Badge key={ur.id} variant="info">
@@ -131,7 +131,7 @@ export default function UsersPage() {
               e.stopPropagation();
               openAssignRoles(user);
             }}
-            className="text-sm text-blue-600 hover:text-blue-800"
+            className="px-3 py-1 rounded-neu-full bg-neu-bg shadow-neu-sm hover:shadow-neu-flat active:shadow-neu-sm-pressed text-sm font-medium text-indigo-500 transition-all"
           >
             Roles
           </button>
@@ -140,7 +140,7 @@ export default function UsersPage() {
               e.stopPropagation();
               openEdit(user);
             }}
-            className="text-gray-400 hover:text-blue-600"
+            className="w-8 h-8 rounded-full bg-neu-bg shadow-neu-sm hover:shadow-neu-flat active:shadow-neu-sm-pressed flex items-center justify-center text-gray-500 hover:text-indigo-500 transition-all"
           >
             <PencilIcon className="w-4 h-4" />
           </button>
@@ -149,7 +149,7 @@ export default function UsersPage() {
               e.stopPropagation();
               handleDelete(user.id);
             }}
-            className="text-gray-400 hover:text-red-600"
+            className="w-8 h-8 rounded-full bg-neu-bg shadow-neu-sm hover:shadow-neu-flat active:shadow-neu-sm-pressed flex items-center justify-center text-gray-500 hover:text-red-500 transition-all"
           >
             <TrashIcon className="w-4 h-4" />
           </button>
@@ -159,9 +159,12 @@ export default function UsersPage() {
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Users</h1>
+    <div>
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-700">Users</h1>
+          <p className="text-gray-500 mt-1">Manage user accounts and role assignments</p>
+        </div>
         <Button onClick={() => setIsCreateOpen(true)}>
           <PlusIcon className="w-5 h-5 mr-2" />
           Create User
@@ -172,13 +175,14 @@ export default function UsersPage() {
         <SearchInput placeholder="Search users..." value={search} onSearch={setSearch} />
       </div>
 
-      <div className="bg-white rounded-lg shadow">
-        {isLoading ? (
-          <div className="p-8 text-center text-gray-500">Loading...</div>
-        ) : (
-          <Table columns={columns} data={users} keyField="id" emptyMessage="No users found" />
-        )}
-      </div>
+      {isLoading ? (
+        <div className="rounded-neu-sm bg-neu-bg shadow-neu-flat p-12 text-center">
+          <div className="inline-block w-12 h-12 rounded-full bg-neu-bg shadow-neu-pressed animate-pulse" />
+          <p className="text-gray-500 mt-4">Loading users...</p>
+        </div>
+      ) : (
+        <Table columns={columns} data={users} keyField="id" emptyMessage="No users found" />
+      )}
 
       {/* Create Modal */}
       <Modal
@@ -203,7 +207,7 @@ export default function UsersPage() {
             onChange={(e) => setFormData({ ...formData, display_name: e.target.value })}
             placeholder="John Doe"
           />
-          {formError && <p className="text-sm text-red-600">{formError}</p>}
+          {formError && <p className="text-sm text-red-500">{formError}</p>}
           <div className="flex justify-end gap-3 mt-6">
             <Button variant="secondary" onClick={() => setIsCreateOpen(false)}>
               Cancel
@@ -235,7 +239,7 @@ export default function UsersPage() {
             value={formData.display_name}
             onChange={(e) => setFormData({ ...formData, display_name: e.target.value })}
           />
-          {formError && <p className="text-sm text-red-600">{formError}</p>}
+          {formError && <p className="text-sm text-red-500">{formError}</p>}
           <div className="flex justify-end gap-3 mt-6">
             <Button variant="secondary" onClick={() => setIsEditOpen(false)}>
               Cancel
@@ -255,20 +259,25 @@ export default function UsersPage() {
         title={`Assign Roles to ${editingUser?.display_name || editingUser?.email}`}
       >
         <div className="space-y-4">
-          <div className="max-h-64 overflow-y-auto border rounded-md">
+          <div className="max-h-64 overflow-y-auto rounded-neu-sm bg-neu-bg shadow-neu-pressed">
             {roles.map((role) => (
               <label
                 key={role.id}
-                className="flex items-center p-3 hover:bg-gray-50 cursor-pointer border-b last:border-b-0"
+                className={`
+                  flex items-center p-4 cursor-pointer
+                  border-b border-neu-bg-dark/10 last:border-b-0
+                  transition-colors
+                  ${selectedRoleIds.includes(role.id) ? 'bg-indigo-500/5' : 'hover:bg-neu-bg-dark/10'}
+                `}
               >
                 <input
                   type="checkbox"
                   checked={selectedRoleIds.includes(role.id)}
                   onChange={() => toggleRole(role.id)}
-                  className="rounded border-gray-300 mr-3"
+                  className="w-5 h-5 rounded-md border-none bg-neu-bg shadow-neu-sm-pressed accent-indigo-500 mr-4"
                 />
                 <div>
-                  <div className="font-medium">{role.name}</div>
+                  <div className="font-medium text-gray-700">{role.name}</div>
                   <div className="text-sm text-gray-500">{role.code}</div>
                 </div>
               </label>

@@ -80,7 +80,7 @@ export default function LocationsPage() {
               e.stopPropagation();
               openEdit(loc);
             }}
-            className="text-gray-400 hover:text-blue-600"
+            className="w-8 h-8 rounded-full bg-neu-bg shadow-neu-sm hover:shadow-neu-flat active:shadow-neu-sm-pressed flex items-center justify-center text-gray-500 hover:text-indigo-500 transition-all"
           >
             <PencilIcon className="w-4 h-4" />
           </button>
@@ -89,7 +89,7 @@ export default function LocationsPage() {
               e.stopPropagation();
               handleDelete(loc.id);
             }}
-            className="text-gray-400 hover:text-red-600"
+            className="w-8 h-8 rounded-full bg-neu-bg shadow-neu-sm hover:shadow-neu-flat active:shadow-neu-sm-pressed flex items-center justify-center text-gray-500 hover:text-red-500 transition-all"
           >
             <TrashIcon className="w-4 h-4" />
           </button>
@@ -99,27 +99,31 @@ export default function LocationsPage() {
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Locations</h1>
+    <div>
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-700">Locations</h1>
+          <p className="text-gray-500 mt-1">Manage business locations for scoped permissions</p>
+        </div>
         <Button onClick={() => setIsCreateOpen(true)}>
           <PlusIcon className="w-5 h-5 mr-2" />
           Create Location
         </Button>
       </div>
 
-      <div className="bg-white rounded-lg shadow">
-        {isLoading ? (
-          <div className="p-8 text-center text-gray-500">Loading...</div>
-        ) : (
-          <Table
-            columns={columns}
-            data={locations}
-            keyField="id"
-            emptyMessage="No locations found"
-          />
-        )}
-      </div>
+      {isLoading ? (
+        <div className="rounded-neu-sm bg-neu-bg shadow-neu-flat p-12 text-center">
+          <div className="inline-block w-12 h-12 rounded-full bg-neu-bg shadow-neu-pressed animate-pulse" />
+          <p className="text-gray-500 mt-4">Loading locations...</p>
+        </div>
+      ) : (
+        <Table
+          columns={columns}
+          data={locations}
+          keyField="id"
+          emptyMessage="No locations found"
+        />
+      )}
 
       {/* Create Modal */}
       <Modal
@@ -144,7 +148,7 @@ export default function LocationsPage() {
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             placeholder="United States"
           />
-          {formError && <p className="text-sm text-red-600">{formError}</p>}
+          {formError && <p className="text-sm text-red-500">{formError}</p>}
           <div className="flex justify-end gap-3 mt-6">
             <Button variant="secondary" onClick={() => setIsCreateOpen(false)}>
               Cancel
@@ -176,7 +180,7 @@ export default function LocationsPage() {
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
           />
-          {formError && <p className="text-sm text-red-600">{formError}</p>}
+          {formError && <p className="text-sm text-red-500">{formError}</p>}
           <div className="flex justify-end gap-3 mt-6">
             <Button variant="secondary" onClick={() => setIsEditOpen(false)}>
               Cancel

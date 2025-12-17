@@ -1,24 +1,38 @@
 import { ReactNode } from 'react';
 
 interface BadgeProps {
-  variant?: 'default' | 'success' | 'warning' | 'danger' | 'info';
+  variant?: 'default' | 'success' | 'warning' | 'danger' | 'info' | 'primary';
   children: ReactNode;
   className?: string;
 }
 
 export function Badge({ variant = 'default', children, className = '' }: BadgeProps) {
+  const baseStyles = `
+    inline-flex items-center px-3 py-1 rounded-neu-full text-xs font-semibold
+    bg-neu-bg shadow-neu-sm
+  `;
+
   const variants = {
-    default: 'bg-gray-100 text-gray-800',
-    success: 'bg-green-100 text-green-800',
-    warning: 'bg-yellow-100 text-yellow-800',
-    danger: 'bg-red-100 text-red-800',
-    info: 'bg-blue-100 text-blue-800',
+    default: 'text-gray-500',
+    success: 'text-emerald-600',
+    warning: 'text-amber-600',
+    danger: 'text-red-500',
+    info: 'text-sky-600',
+    primary: 'text-indigo-500',
+  };
+
+  const dotColors = {
+    default: 'bg-gray-400',
+    success: 'bg-emerald-500',
+    warning: 'bg-amber-500',
+    danger: 'bg-red-400',
+    info: 'bg-sky-500',
+    primary: 'bg-indigo-400',
   };
 
   return (
-    <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${variants[variant]} ${className}`}
-    >
+    <span className={`${baseStyles} ${variants[variant]} ${className}`}>
+      <span className={`w-1.5 h-1.5 rounded-full mr-2 ${dotColors[variant]}`} />
       {children}
     </span>
   );

@@ -30,7 +30,7 @@ export function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalPr
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-black/25" />
+          <div className="fixed inset-0 bg-gray-900/20 backdrop-blur-sm" />
         </Transition.Child>
 
         <div className="fixed inset-0 overflow-y-auto">
@@ -38,22 +38,33 @@ export function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalPr
             <Transition.Child
               as={Fragment}
               enter="ease-out duration-300"
-              enterFrom="opacity-0 scale-95"
-              enterTo="opacity-100 scale-100"
+              enterFrom="opacity-0 scale-95 translate-y-4"
+              enterTo="opacity-100 scale-100 translate-y-0"
               leave="ease-in duration-200"
-              leaveFrom="opacity-100 scale-100"
-              leaveTo="opacity-0 scale-95"
+              leaveFrom="opacity-100 scale-100 translate-y-0"
+              leaveTo="opacity-0 scale-95 translate-y-4"
             >
               <Dialog.Panel
-                className={`w-full ${sizes[size]} transform overflow-hidden rounded-lg bg-white p-6 shadow-xl transition-all`}
+                className={`
+                  w-full ${sizes[size]} transform overflow-hidden
+                  rounded-neu-lg bg-neu-bg p-8
+                  shadow-neu-lg
+                  transition-all
+                `}
               >
-                <div className="flex items-center justify-between mb-4">
-                  <Dialog.Title as="h3" className="text-lg font-semibold">
+                <div className="flex items-center justify-between mb-6">
+                  <Dialog.Title as="h3" className="text-xl font-bold text-gray-800">
                     {title}
                   </Dialog.Title>
                   <button
                     onClick={onClose}
-                    className="text-gray-400 hover:text-gray-600"
+                    className="
+                      w-10 h-10 rounded-full bg-neu-bg
+                      flex items-center justify-center
+                      text-gray-400 hover:text-gray-700
+                      shadow-neu-sm hover:shadow-neu-flat active:shadow-neu-sm-pressed
+                      transition-all duration-200
+                    "
                   >
                     <XMarkIcon className="w-5 h-5" />
                   </button>

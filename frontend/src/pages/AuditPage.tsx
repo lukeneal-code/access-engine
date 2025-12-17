@@ -59,7 +59,7 @@ export default function AuditPage() {
       key: 'changes',
       header: 'Changes',
       render: (log: AuditLog) => (
-        <pre className="text-xs text-gray-600 max-w-md truncate">
+        <pre className="text-xs text-gray-500 max-w-md truncate font-mono bg-neu-bg-dark/20 rounded px-2 py-1">
           {log.changes ? JSON.stringify(log.changes, null, 2) : '-'}
         </pre>
       ),
@@ -68,14 +68,22 @@ export default function AuditPage() {
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Audit Log</h1>
+    <div>
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-700">Audit Log</h1>
+          <p className="text-gray-500 mt-1">Track all changes to roles, permissions, and users</p>
+        </div>
       </div>
 
       <div className="flex gap-4 mb-6">
         <select
-          className="px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+          className="
+            px-4 py-3 rounded-neu-sm bg-neu-bg text-gray-700
+            shadow-neu-pressed border-none outline-none
+            focus:shadow-[inset_4px_4px_8px_#b8bec7,inset_-4px_-4px_8px_#ffffff,0_0_0_3px_rgba(99,102,241,0.2)]
+            transition-shadow duration-200
+          "
           value={entityTypeFilter}
           onChange={(e) => setEntityTypeFilter(e.target.value)}
         >
@@ -87,7 +95,12 @@ export default function AuditPage() {
           ))}
         </select>
         <select
-          className="px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+          className="
+            px-4 py-3 rounded-neu-sm bg-neu-bg text-gray-700
+            shadow-neu-pressed border-none outline-none
+            focus:shadow-[inset_4px_4px_8px_#b8bec7,inset_-4px_-4px_8px_#ffffff,0_0_0_3px_rgba(99,102,241,0.2)]
+            transition-shadow duration-200
+          "
           value={actionFilter}
           onChange={(e) => setActionFilter(e.target.value)}
         >
@@ -100,18 +113,19 @@ export default function AuditPage() {
         </select>
       </div>
 
-      <div className="bg-white rounded-lg shadow">
-        {isLoading ? (
-          <div className="p-8 text-center text-gray-500">Loading...</div>
-        ) : (
-          <Table
-            columns={columns}
-            data={filteredLogs}
-            keyField="id"
-            emptyMessage="No audit logs found"
-          />
-        )}
-      </div>
+      {isLoading ? (
+        <div className="rounded-neu-sm bg-neu-bg shadow-neu-flat p-12 text-center">
+          <div className="inline-block w-12 h-12 rounded-full bg-neu-bg shadow-neu-pressed animate-pulse" />
+          <p className="text-gray-500 mt-4">Loading audit logs...</p>
+        </div>
+      ) : (
+        <Table
+          columns={columns}
+          data={filteredLogs}
+          keyField="id"
+          emptyMessage="No audit logs found"
+        />
+      )}
     </div>
   );
 }
